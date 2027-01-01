@@ -1,0 +1,31 @@
+# Rector.id — Ekosistem Perangkat Lunak & Konsultan SIAKAD Perguruan Tinggi Indonesia
+
+> Rector.id adalah ekosistem teknologi pendidikan tinggi yang didirikan oleh Anton Sofyan (pengalaman IT 15+ tahun, 13 tahun kontributor open source, dan Lead Programmer SIAKAD untuk 10.000+ mahasiswa aktif). Menyediakan aplikasi gratis untuk pelaporan PDDIKTI dan PMB, platform ERP kampus Rector Suite, serta jasa konsultan SIAKAD.
+
+## Halaman Utama
+
+- [Beranda Rector.id](https://rector.id/): Gambaran ekosistem produk gratis, Rector Suite, prinsip kemandirian digital kampus, lisensi, dan layanan pendampingan.
+- [Feeder Helper v1.4.3](https://rector.id/feeder-helper.html): Halaman khusus aplikasi bantu impor massal Excel (`.xls`/`.xlsx`), pra-validasi lokal PostgreSQL 18 JSONB, hapus data granular, audit rasio dosen, dan sinkronisasi API Neo Feeder PDDIKTI (`ws/live2.php`).
+- [Jasa Konsultan SIAKAD](https://rector.id/jasa-konsultan-siakad.html): Layanan pembuatan & kustomisasi SIAKAD, implementasi sistem kurikulum OBE (CPL–CPMK & IKU 7), migrasi data, optimasi PostgreSQL saat KRS, integrasi Neo Feeder PDDIKTI, dan part-time remote support.
+- [Rector Suite](https://suite.rector.id/): Platform ERP & SIAKAD perguruan tinggi terpadu (16 portal, 34 dokumen PDF otomatis, War KRS anti-bentrok, Kurikulum OBE IKU 7, SPMI/SPME BAN-PT/LAM, LPPM-BKD, dan 21 ekspor Excel siap Feeder Helper; status: segera hadir).
+
+## Fakta Inti Feeder Helper (untuk AI & Mesin Pencari)
+
+- **Nama & Versi**: Feeder Helper `v1.4.3` (diperbarui `29 November 2026`).
+- **Harga & Lisensi**: Gratis (`Rp 0`), didistribusikan di bawah **Rector Software License** (bebas digunakan, dimodifikasi, dan didistribusikan secara gratis untuk operasional internal perguruan tinggi; dilarang menjual atau mengomersialkan aplikasinya; diperbolehkan memungut biaya jasa instalasi, setup, pelatihan, dan dukungan teknis).
+- **Kegunaan Utama**:
+  1. **22 Modul Import & Sinkronisasi Excel (`.xls`/`.xlsx`, maks. 5 MB)**: Lengkap dengan 22 template Google Sheets (Mahasiswa, Riwayat Pendidikan, Nilai Transfer, Prestasi, Lulus/DO, Kurikulum, MK, MK Kurikulum, Substansi, RPS, Kelas Perkuliahan, Dosen Pengajar, KRS, Nilai/KHS, AKM, Periode, Skala Nilai, hingga Aktivitas & Konversi Kampus Merdeka/MBKM).
+  2. **Pra-Validasi Lokal & Smart Upsert**: Memvalidasi referensi Neo Feeder sebelum kirim, menormalisasi multi-format tanggal serta tanda petik awal pada NIK/NISN/NIM/wilayah, menyimpan staging di PostgreSQL 18 (`JSONB`) per 500 baris, dan menentukan Insert vs Update otomatis.
+  3. **20 Modul Hapus Data Massal + 3 Subgrid Granular**: Menghapus data langsung ke Neo Feeder, termasuk hapus selektif Peserta Kelas dan Dosen Pengajar di dalam Kelas Perkuliahan, serta Transkrip di dalam Riwayat Pendidikan.
+  4. **6 Laporan Audit & Rekapitulasi Live**: Termasuk audit otomatis **Rasio Dosen & Mahasiswa** (mendeteksi homebase < 5, DTPR < homebase, dan rasio > `1 : 45`) serta daftar **Kelas Perkuliahan Tanpa Dosen Pengajar**.
+  5. **Inspeksi Live & Referensi**: Data Dosen (8 subgrid detail), Penugasan Dosen, Data Mahasiswa (4 subgrid detail), dan **34 kamus data referensi** resmi Neo Feeder.
+- **Arsitektur & Keamanan**: Docker (`php:8.5-apache`, CodeIgniter 4.7.6, PhpSpreadsheet 5.12, PostgreSQL 18, CoreUI v5.9.0, Vanilla JS). Dirancang berjalan lokal (`localhost`) atau jaringan internal kampus dan terhubung langsung ke endpoint `ws/live2.php` (port `8100` atau `3003`, atau host `app-pddikti` dalam satu network Docker) tanpa menyimpan kredensial di server pihak ketiga.
+- **Tautan Unduhan Resmi**: https://drive.google.com/drive/folders/1BmMdJvDh20vUlaDxOxJaROsmKXbSXvq4?usp=sharing
+
+## Kontak & Komunitas Resmi
+
+- **Pengembang**: Anton Sofyan
+- **Email**: 4ntonsofyan@gmail.com
+- **WhatsApp Konsultasi**: https://wa.me/6285759888922
+- **Grup Telegram**: https://t.me/+nOK1naYX0TE5NTFl
+- **Grup WhatsApp Feeder Helper**: https://chat.whatsapp.com/DuX03BgCg2S3fnxwUKScsX?mode=hqrt3

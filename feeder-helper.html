@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feeder Helper v1.4.3 — Aplikasi Import &amp; Sinkronisasi Neo Feeder PDDIKTI Gratis | Rector.id</title>
+    <meta name="author" content="Anton Sofyan" />
+    <meta name="description"
+        content="Feeder Helper v1.4.3 gratis untuk impor Excel (.xls/.xlsx), pra-validasi lokal, hapus data granular, audit rasio dosen 1:45, dan sinkronisasi Neo Feeder PDDIKTI." />
+    <meta name="keywords"
+        content="feeder helper, feeder helper pddikti, aplikasi neo feeder gratis, aplikasi import neo feeder, pengganti feeder importer, import excel neo feeder pddikti, sinkronisasi neo feeder pddikti, web service neo feeder, ws live2.php, import krs khs akm neo feeder, import mbkm kampus merdeka pddikti, hapus data massal neo feeder, hapus peserta kelas kuliah neo feeder, hapus transkrip neo feeder, audit rasio dosen mahasiswa pddikti, cek kelas tanpa dosen neo feeder, aplikasi pelaporan pddikti kemdiktisaintek, docker neo feeder helper, anton sofyan, rector.id" />
+    <link rel="canonical" href="https://rector.id/feeder-helper.html" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Rector.id">
+    <meta property="og:url" content="https://rector.id/feeder-helper.html">
+    <meta property="og:title" content="Feeder Helper v1.4.3 — Aplikasi Import &amp; Sinkronisasi Neo Feeder PDDIKTI Gratis">
+    <meta property="og:description"
+        content="Impor massal Excel (.xls/.xlsx), pra-validasi lokal, hapus data granular, audit rasio dosen &amp; kelas kosong, serta sinkronisasi API Neo Feeder PDDIKTI (ws/live2.php) via Docker PHP 8.5 &amp; PostgreSQL 18.">
+    <meta property="og:image" content="https://rector.id/img/feeder-helper-dashboard.webp">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="576">
+    <meta property="og:image:alt" content="Tampilan Dashboard Feeder Helper terhubung langsung ke Neo Feeder PDDIKTI">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://rector.id/feeder-helper.html">
+    <meta name="twitter:title" content="Feeder Helper v1.4.3 — Aplikasi Import &amp; Sinkronisasi Neo Feeder PDDIKTI Gratis">
+    <meta name="twitter:description"
+        content="22 modul import XLSX, 20 modul hapus data + 3 subgrid granular, 6 laporan audit live, dan 34 kamus data referensi Neo Feeder PDDIKTI. Gratis di bawah Rector Software License.">
+    <meta name="twitter:image" content="https://rector.id/img/feeder-helper-dashboard.webp">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+                    },
+                    colors: {
+                        ink: '#0b1324',
+                        inkSecondary: '#3e4c63',
+                        brand: '#1d4ed8',
+                        brandHover: '#1e40af',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #fafbfd;
+            color: #0b1324;
+            line-height: 1.6;
+        }
+
+        .hero-grid-bg {
+            background-color: #fafbfd;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(29, 78, 216, 0.08), transparent 44%),
+                linear-gradient(to right, rgba(226, 232, 240, 0.32) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(226, 232, 240, 0.32) 1px, transparent 1px);
+            background-size: auto, 56px 56px, 56px 56px;
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .shadow-frame {
+            box-shadow: 0 24px 56px -16px rgba(11, 19, 36, 0.16), 0 0 0 1px rgba(11, 19, 36, 0.06);
+        }
+
+        .shadow-btn-primary {
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+        }
+
+        /* Custom Thin Architectural Vertical Scrollbar */
+        ::-webkit-scrollbar {
+            width: 9px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fafbfd;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #1d4ed8 0%, #0b1324 100%);
+            border: 2px solid #fafbfd;
+            border-radius: 0;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+        }
+
+        ::-webkit-scrollbar-thumb:active {
+            background: #1e40af;
+        }
+
+        ::-webkit-scrollbar-corner {
+            background: #fafbfd;
+        }
+
+        @supports (-moz-appearance: none) {
+            html {
+                scrollbar-width: thin;
+                scrollbar-color: #1d4ed8 #fafbfd;
+            }
+        }
+
+        /* FAQ native accordion */
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] .faq-chevron {
+            transform: rotate(180deg);
+            color: #1d4ed8;
+        }
+    </style>
+
+    <!-- Structured Data (SEO & AI Entity Graph) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://rector.id/feeder-helper.html#webpage",
+          "url": "https://rector.id/feeder-helper.html",
+          "name": "Feeder Helper v1.4.3 — Aplikasi Import & Sinkronisasi Neo Feeder PDDIKTI Gratis | Rector.id",
+          "inLanguage": "id-ID",
+          "dateModified": "2026-11-29",
+          "description": "Aplikasi gratis untuk impor massal Excel (.xls/.xlsx), pra-validasi lokal, hapus data granular, audit rasio dosen & kelas, serta sinkronisasi API Neo Feeder PDDIKTI (ws/live2.php).",
+          "isPartOf": {
+            "@id": "https://rector.id/#website"
+          },
+          "about": {
+            "@id": "https://rector.id/feeder-helper.html#software"
+          },
+          "breadcrumb": {
+            "@id": "https://rector.id/feeder-helper.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://rector.id/feeder-helper.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Beranda",
+              "item": "https://rector.id/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Feeder Helper",
+              "item": "https://rector.id/feeder-helper.html"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://rector.id/#person",
+          "name": "Anton Sofyan",
+          "url": "https://rector.id/#kontak",
+          "jobTitle": "Founder, System Architect & Programmer SIAKAD",
+          "email": "mailto:4ntonsofyan@gmail.com",
+          "telephone": "+62-857-5988-8922",
+          "worksFor": {
+            "@id": "https://rector.id/#organization"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://rector.id/#organization",
+          "name": "Rector.id",
+          "url": "https://rector.id/",
+          "logo": "https://rector.id/logo.png",
+          "founder": {
+            "@id": "https://rector.id/#person"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://rector.id/feeder-helper.html#software",
+          "name": "Feeder Helper",
+          "alternateName": [
+            "Feeder Helper PDDIKTI",
+            "Neo Feeder Helper",
+            "Aplikasi Import Excel Neo Feeder"
+          ],
+          "softwareVersion": "1.4.3",
+          "inLanguage": "id",
+          "datePublished": "2025-08-02",
+          "dateModified": "2026-11-29",
+          "operatingSystem": "Linux, Windows, macOS (Docker)",
+          "applicationCategory": "EducationalApplication",
+          "applicationSubCategory": "PDDIKTI Neo Feeder Import & Synchronization Tool",
+          "softwareRequirements": "Docker & Docker Compose, Neo Feeder PDDIKTI Web Service (ws/live2.php)",
+          "keywords": "feeder helper, import excel neo feeder pddikti, sinkronisasi ws/live2.php, hapus data massal neo feeder, audit rasio dosen 1:45, pelaporan pddikti kemdiktisaintek",
+          "license": "https://rector.id/feeder-helper.html#lisensi",
+          "isAccessibleForFree": true,
+          "url": "https://rector.id/feeder-helper.html",
+          "downloadUrl": "https://drive.google.com/drive/folders/1BmMdJvDh20vUlaDxOxJaROsmKXbSXvq4?usp=sharing",
+          "screenshot": "https://rector.id/img/feeder-helper-dashboard.webp",
+          "author": {
+            "@id": "https://rector.id/#person"
+          },
+          "maintainer": {
+            "@id": "https://rector.id/#person"
+          },
+          "publisher": {
+            "@id": "https://rector.id/#organization"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+          },
+          "description": "Aplikasi web lokal berbasis Docker (PHP 8.5, CodeIgniter 4.7.6, PostgreSQL 18 JSONB, PhpSpreadsheet 5.12, CoreUI Admin v5.9.0) untuk mengimpor file Excel (.xls/.xlsx), memvalidasi referensi secara lokal sebelum kirim, melakukan smart insert/update, menghapus data secara granular, dan mengaudit pelaporan langsung ke Web Service Neo Feeder PDDIKTI (ws/live2.php).",
+          "featureList": [
+            "22 modul import dan sinkronisasi spreadsheet (.xls/.xlsx) lengkap dengan template Google Sheets",
+            "Pra-validasi lokal berbasis PostgreSQL 18 JSONB dalam batch 500 baris sebelum dikirim ke Neo Feeder",
+            "Smart upsert (Insert & Update otomatis) serta penghapusan pesan error lama saat sinkronisasi ulang berhasil",
+            "20 modul hapus data massal langsung ke API Neo Feeder ditambah 3 subgrid hapus granular (Peserta Kelas, Dosen Pengajar, dan Transkrip Mahasiswa)",
+            "6 laporan rekapitulasi dan audit kepatuhan live termasuk audit rasio dosen 1:45 dan daftar kelas tanpa dosen pengajar",
+            "Inspeksi detail Dosen (8 subgrid) dan Mahasiswa (4 subgrid) serta 34 kamus data referensi live Neo Feeder",
+            "Koneksi langsung ke endpoint ws/live2.php secara lokal dengan auto-refresh token sesi"
+          ]
+        },
+        {
+          "@type": "HowTo",
+          "@id": "https://rector.id/feeder-helper.html#howto",
+          "name": "Cara Impor & Sinkronisasi Data ke Neo Feeder PDDIKTI dengan Feeder Helper",
+          "description": "Langkah ringkas menjalankan Feeder Helper via Docker lokal dan mengirim data Excel ke Web Service Neo Feeder PDDIKTI.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Jalankan Kontainer Docker Feeder Helper",
+              "text": "Unduh paket rilis Feeder Helper, lalu jalankan start.bat (Windows) atau ./start.sh (Linux/macOS). Jika berada pada satu PC dengan Neo Feeder, samakan network Docker dengan network Neo Feeder menggunakan docker-compose-alternative.txt."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Hubungkan ke Endpoint ws/live2.php Neo Feeder",
+              "text": "Buka http://localhost:8080, lalu login menggunakan username dan password akun PDDIKTI/Prodi beserta host (app-pddikti atau IP LAN) dan port Neo Feeder (8100 atau 3003)."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Isi Template Excel dan Lakukan Pra-Validasi Lokal",
+              "text": "Unduh template Google Sheets pada modul yang dituju, isi data akademik (.xls/.xlsx maksimal 5 MB), lalu klik Import untuk memvalidasi kecocokan referensi terhadap Neo Feeder."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Periksa Status Baris dan Klik Sync Data",
+              "text": "Tinjau kolom status dan pesan error per baris di DataGrid. Setelah data bersih, klik Sync Data untuk mengirim data ke Neo Feeder."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://rector.id/feeder-helper.html#faq-schema",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Apakah Feeder Helper benar-benar gratis dan bagaimana ketentuan lisensinya?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, Feeder Helper didistribusikan gratis di bawah Rector Software License. Anda bebas menggunakan, menyalin, memodifikasi, dan mendistribusikannya secara gratis termasuk untuk operasional internal perguruan tinggi. Anda dilarang menjual atau mengomersialkan aplikasinya, namun diperbolehkan memungut biaya atas jasa terkait seperti instalasi, konfigurasi, hosting, pemeliharaan, pelatihan, dan dukungan teknis."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Port dan host apa yang digunakan saat login ke Neo Feeder di Feeder Helper?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Gunakan kredensial akun PDDIKTI/Prodi yang sama dengan login Neo Feeder. Untuk port, sesuaikan dengan konfigurasi Neo Feeder kampus Anda (umumnya 8100 atau 3003). Untuk host, isi app-pddikti jika Feeder Helper dan Neo Feeder berjalan pada satu PC/network Docker yang sama, atau isi alamat IP server Neo Feeder jika berjalan di PC berbeda."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah Feeder Helper otomatis melakukan Insert dan Update data ke Neo Feeder?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya. Pada tahap Import, Feeder Helper mengecek apakah data sudah tersedia di Neo Feeder dan menandainya sebagai Siap Sinkronisasi Awal (Insert) atau Menunggu Sinkronisasi Ulang (Update). Mayoritas modul mendukung Insert maupun Update otomatis, sementara modul relasional seperti KRS, anggota, pembimbing, dan penguji melakukan Insert, serta modul Nilai Perkuliahan/KHS melakukan Update nilai."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Format dan batas ukuran file Excel apa yang didukung saat impor?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Feeder Helper mendukung file Excel berformat .xls dan .xlsx (diproses dengan PhpSpreadsheet 5.12) dengan batas ukuran unggahan 5 MB per file agar proses pembacaan, validasi referensi ke Neo Feeder, dan staging ke PostgreSQL dalam batch 500 baris tetap cepat dan stabil."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah aman memasukkan username dan password Neo Feeder ke Feeder Helper?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Feeder Helper dirancang berjalan secara lokal (localhost) atau di jaringan internal kampus melalui Docker. Kredensial hanya disimpan sementara pada sesi aktif (session) untuk berkomunikasi langsung dengan endpoint ws/live2.php Neo Feeder tanpa dikirim ke server cloud pihak ketiga, dan token sesi diperbarui otomatis saat kedaluwarsa."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah Feeder Helper bisa menghapus data yang terlanjur salah masuk di Neo Feeder?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Bisa. Tersedia 20 modul Hapus Data massal langsung ke API Neo Feeder. Khusus Kelas Perkuliahan, Anda juga bisa membuka subgrid untuk memilih dan menghapus Peserta Kelas atau Dosen Pengajar tertentu, serta di Riwayat Pendidikan Mahasiswa untuk menghapus item Transkrip Mahasiswa secara selektif."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Bagaimana jika kampus sudah memiliki SIAKAD dan ingin integrasi otomatis tanpa upload Excel manual?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Feeder Helper tetap cocok dipakai untuk verifikasi, koreksi massal, dan audit kepatuhan. Jika kampus ingin menghubungkan database SIAKAD langsung ke API Neo Feeder secara otomatis atau membutuhkan pendampingan teknis dan kustomisasi SIAKAD, Rector.id menyediakan layanan konsultan SIAKAD dan part-time remote support."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body class="bg-[#fafbfd] text-ink">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#fafbfd]/[0.94] backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-[1240px] mx-auto px-6 h-[70px] flex items-center justify-between gap-5">
+            <a href="index.html" class="flex items-center gap-[11px] shrink-0">
+                <img src="logo.png" alt="Rector.id" class="w-9 h-9 object-contain">
+                <div class="flex flex-col leading-[1.12]">
+                    <span class="text-[1.03125rem] font-extrabold text-ink tracking-[-0.02em]">
+                        rector<span class="text-brand">.id</span>
+                    </span>
+                    <span class="text-[0.71875rem] font-mono text-slate-500 font-medium">Feeder Helper · Neo Feeder PDDIKTI</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-[22px] text-[0.875rem] font-semibold text-inkSecondary">
+                <a href="index.html" class="hover:text-brand transition-colors">Beranda</a>
+                <a href="#ringkasan" class="hover:text-brand transition-colors">Cara Kerja</a>
+                <a href="#pratinjau" class="hover:text-brand transition-colors">Pratinjau</a>
+                <a href="#modul" class="hover:text-brand transition-colors">22+ Modul</a>
+                <a href="#instalasi" class="hover:text-brand transition-colors">Instalasi</a>
+                <a href="#faq" class="hover:text-brand transition-colors">FAQ</a>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+                <a href="https://t.me/+nOK1naYX0TE5NTFl" target="_blank" rel="noopener"
+                    class="px-[15px] py-[9px] text-[0.84375rem] font-semibold text-ink bg-white border border-slate-300 hover:border-ink hover:bg-slate-100 transition-colors">
+                    <i class="fab fa-telegram-plane mr-1.5 text-brand"></i>Telegram
+                </a>
+                <a href="https://drive.google.com/drive/folders/1BmMdJvDh20vUlaDxOxJaROsmKXbSXvq4?usp=sharing"
+                    target="_blank" rel="noopener"
+                    class="px-[15px] py-[9px] text-[0.84375rem] font-semibold text-white bg-brand shadow-btn-primary hover:bg-brandHover hover:-translate-y-px transition-all">
+                    <i class="fas fa-download mr-1.5 text-xs"></i>Unduh v1.4.3
+                </a>
+            </div>
+
+            <button type="button" id="mobileMenuBtn" aria-label="Buka navigasi" aria-expanded="false"
+                class="lg:hidden w-10 h-10 flex items-center justify-center border border-slate-200 bg-white text-ink hover:bg-slate-50">
+                <i class="fas fa-bars text-base" id="mobileMenuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileDrawer" class="hidden lg:hidden border-t border-slate-200 bg-white px-6 py-4 pb-6 space-y-1">
+            <a href="index.html"
+                class="mobile-nav-link block py-2.5 text-sm font-semibold text-inkSecondary border-b border-slate-200">Beranda</a>
+            <a href="#ringkasan"
+                class="mobile-nav-link block py-2.5 text-sm font-semibold text-inkSecondary border-b border-slate-200">Cara Kerja</a>
+            <a href="#pratinjau"
+                class="mobile-nav-link block py-2.5 text-sm font-semibold text-inkSecondary border-b border-slate-200">Pratinjau</a>
+            <a href="#modul"
+                class="mobile-nav-link block py-2.5 text-sm font-semibold text-inkSecondary border-b border-slate-200">Cakupan Modul</a>
+            <a href="#instalasi"
+                class="mobile-nav-link block py-2.5 text-sm font-semibold text-inkSecondary border-b border-slate-200">Instalasi Docker</a>
+            <a href="#faq"
+                class="mobile-nav-link block py-2.5 text-sm font-semibold text-inkSecondary border-b border-slate-200">FAQ</a>
+            <a href="jasa-konsultan-siakad.html"
+                class="mobile-nav-link block py-2.5 text-sm font-semibold text-inkSecondary">Jasa Konsultan SIAKAD</a>
+            <div class="pt-4 flex flex-col gap-2.5">
+                <a href="https://drive.google.com/drive/folders/1BmMdJvDh20vUlaDxOxJaROsmKXbSXvq4?usp=sharing"
+                    target="_blank" rel="noopener"
+                    class="w-full text-center py-3 text-[0.9375rem] font-semibold text-white bg-brand shadow-btn-primary">
+                    <i class="fas fa-download mr-1.5 text-xs"></i>Download Feeder Helper v1.4.3
+                </a>
+                <a href="https://t.me/+nOK1naYX0TE5NTFl" target="_blank" rel="noopener"
+                    class="w-full text-center py-3 text-[0.9375rem] font-semibold text-ink bg-white border border-slate-300">
+                    Gabung Grup Telegram
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-grid-bg border-b border-slate-200 py-[56px] lg:pb-[76px]">
+        <div class="max-w-[1240px] mx-auto px-6">
+            <nav aria-label="Breadcrumb" class="mb-6 text-xs font-mono text-slate-500 flex items-center gap-2">
+                <a href="index.html" class="hover:text-brand transition-colors">Beranda</a>
+                <span aria-hidden="true">/</span>
+                <span class="text-ink font-semibold">Feeder Helper</span>
+            </nav>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7">
+                    <div
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-brand mb-4">
+                        <span class="w-[7px] h-[7px] rounded-full bg-emerald-600 inline-block shrink-0"></span>
+                        <span>Gratis · Rector Software License · Rilis v1.4.3 (29 Nov 2026)</span>
+                    </div>
+
+                    <h1
+                        class="text-[2rem] sm:text-4xl lg:text-[2.95rem] font-extrabold text-ink leading-[1.22] sm:leading-[1.18] tracking-[-0.03em] mb-5">
+                        <span class="text-brand">Feeder Helper</span>: Import, Validasi &amp; Sinkronisasi Neo Feeder PDDIKTI.
+                    </h1>
+
+                    <p class="text-[1.0625rem] text-inkSecondary leading-[1.7] max-w-[600px] mb-7">
+                        <strong>Feeder Helper</strong> adalah aplikasi web lokal gratis (dikembangkan oleh
+                        <strong>Anton Sofyan — Rector.id</strong>) untuk membantu operator perguruan tinggi mengimpor
+                        data Excel (<code>.xls</code>/<code>.xlsx</code>), melakukan pra-validasi ke referensi
+                        <strong>Neo Feeder</strong> secara lokal di PostgreSQL 18, menghapus data secara granular, serta
+                        mengaudit rasio dosen dan pelaporan semester langsung melalui endpoint
+                        <code>ws/live2.php</code>.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="https://drive.google.com/drive/folders/1BmMdJvDh20vUlaDxOxJaROsmKXbSXvq4?usp=sharing"
+                            target="_blank" rel="noopener"
+                            class="inline-flex items-center gap-2 bg-brand text-white px-[22px] py-[13px] font-semibold text-[0.9375rem] leading-none shadow-btn-primary hover:bg-brandHover hover:-translate-y-px transition-all">
+                            <i class="fas fa-download text-xs"></i>
+                            Download Feeder Helper v1.4.3
+                        </a>
+                        <a href="#instalasi"
+                            class="inline-flex items-center gap-2 bg-white text-ink border border-slate-300 px-[22px] py-[13px] font-semibold text-[0.9375rem] leading-none hover:border-ink hover:bg-slate-100 transition-colors">
+                            <i class="fas fa-terminal text-brand text-xs"></i>
+                            Panduan Instalasi Docker
+                        </a>
+                    </div>
+
+                    <div class="mt-12 pt-[26px] border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
+                        <div>
+                            <div class="font-mono text-2xl font-extrabold text-ink tracking-[-0.02em] tabular">22</div>
+                            <div class="text-[0.8125rem] text-slate-500 mt-1 leading-[1.4]">Modul Import + Template Excel</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-2xl font-extrabold text-ink tracking-[-0.02em] tabular">20+3</div>
+                            <div class="text-[0.8125rem] text-slate-500 mt-1 leading-[1.4]">Modul Hapus Massal &amp; Subgrid</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-2xl font-extrabold text-ink tracking-[-0.02em] tabular">6</div>
+                            <div class="text-[0.8125rem] text-slate-500 mt-1 leading-[1.4]">Laporan Audit &amp; Rekap Live</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-2xl font-extrabold text-emerald-700 tracking-[-0.02em] tabular">34</div>
+                            <div class="text-[0.8125rem] text-slate-500 mt-1 leading-[1.4]">Kamus Data Referensi PDDIKTI</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specification Ledger Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white border border-slate-300 shadow-frame overflow-hidden">
+                        <div class="bg-ink text-slate-50 px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                                <span class="w-[9px] h-[9px] rounded-full bg-red-500"></span>
+                                <span class="w-[9px] h-[9px] rounded-full bg-amber-500"></span>
+                                <span class="w-[9px] h-[9px] rounded-full bg-emerald-500"></span>
+                            </div>
+                            <div
+                                class="font-mono text-[0.78125rem] text-slate-300 bg-white/[0.08] px-3 py-1 flex-1 text-center truncate">
+                                rector.id/feeder-helper
+                            </div>
+                            <span class="text-[0.71875rem] font-mono text-emerald-400 font-semibold whitespace-nowrap">
+                                v1.4.3 · Gratis
+                            </span>
+                        </div>
+
+                        <div class="divide-y divide-slate-200">
+                            <div class="px-5 py-4 flex items-start justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Target Koneksi API</div>
+                                    <div class="font-bold text-sm text-ink mt-0.5">Neo Feeder Web Service (<code>ws/live2.php</code>)</div>
+                                    <p class="text-xs text-inkSecondary mt-1">Mendukung host LAN maupun container sama (<code>app-pddikti</code>) di port <code>8100</code> / <code>3003</code>.</p>
+                                </div>
+                            </div>
+                            <div class="px-5 py-4 flex items-start justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Mekanisme Import &amp; Staging</div>
+                                    <div class="font-bold text-sm text-ink mt-0.5">PhpSpreadsheet 5.12 &rarr; PostgreSQL 18 JSONB</div>
+                                    <p class="text-xs text-inkSecondary mt-1">Upload <code>.xls</code>/<code>.xlsx</code> (maks. 5 MB), pra-validasi otomatis, batch 500 baris per chunk.</p>
+                                </div>
+                            </div>
+                            <div class="px-5 py-4 flex items-start justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Inspeksi &amp; Audit Live</div>
+                                    <div class="font-bold text-sm text-ink mt-0.5">Dosen (8 Subgrid), Mahasiswa (4 Subgrid) &amp; Rasio</div>
+                                    <p class="text-xs text-inkSecondary mt-1">Deteksi dosen homebase &lt; 5, rasio &gt; 1:45, dan kelas perkuliahan tanpa dosen.</p>
+                                </div>
+                            </div>
+                            <div class="px-5 py-4 flex items-start justify-between gap-4 bg-slate-50/60">
+                                <div>
+                                    <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Lingkungan Deploy</div>
+                                    <div class="font-bold text-sm text-ink mt-0.5">Docker &amp; Docker Compose (Linux, macOS, Windows)</div>
+                                    <p class="text-xs text-inkSecondary mt-1">PHP 8.5 · CodeIgniter 4.7.6 · PostgreSQL 18 · CoreUI v5.9.0.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 font-mono">
+                            <span>Diperbarui: 29 Nov 2026</span>
+                            <a href="#modul" class="font-sans font-semibold text-brand hover:underline">Lihat 22 modul &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ringkasan Cepat & Perbandingan -->
+    <section id="ringkasan" class="py-20 lg:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-[1240px] mx-auto px-6">
+            <div class="max-w-[800px] mb-12">
+                <div class="text-xs font-bold uppercase tracking-[0.08em] text-brand">Ringkasan &amp; Alur Kerja</div>
+                <h2 class="text-[clamp(1.75rem,3vw,2.35rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.2] mt-3.5">
+                    Mengapa Operator PDDIKTI Membutuhkan Feeder Helper?
+                </h2>
+                <p class="mt-3.5 text-[1.03125rem] text-inkSecondary leading-[1.68]">
+                    Mengelola ribuan data KRS, nilai KHS, aktivitas kuliah, hingga konversi Kampus Merdeka langsung di
+                    antarmuka Neo Feeder sangat rawan kesalahan format, duplikasi, dan keterbatasan audit. Feeder Helper
+                    menjembatani spreadsheet kampus dengan Web Service Neo Feeder secara terstruktur.
+                </p>
+            </div>
+
+            <!-- Before vs After Table -->
+            <div class="border border-slate-200 overflow-x-auto bg-white mb-14">
+                <table class="w-full text-left border-collapse min-w-[680px]">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-mono uppercase tracking-wider text-slate-500">
+                            <th class="py-4 px-6 w-1/4">Aspek Pelaporan</th>
+                            <th class="py-4 px-6 w-[37.5%]">Proses Manual / Tanpa Pra-Validasi</th>
+                            <th class="py-4 px-6 w-[37.5%] text-brand">Dengan Feeder Helper v1.4.3</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-sm text-inkSecondary">
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-ink">Validasi Sebelum Kirim</td>
+                            <td class="py-4 px-6">Error baru ketahuan setelah data dikirim atau diimpor satu per satu.</td>
+                            <td class="py-4 px-6 text-ink"><strong>Pra-validasi lokal:</strong> cek NIM, kode prodi, MK kurikulum, kelas, skala nilai, &amp; duplikasi sebelum tombol <em>Sync</em> ditekan.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-ink">Input Baru vs Perbaikan</td>
+                            <td class="py-4 px-6">Harus memisahkan data yang belum ada dan data yang ingin diperbarui secara manual.</td>
+                            <td class="py-4 px-6 text-ink"><strong>Smart Upsert:</strong> otomatis menandai status <em>Siap Sinkronisasi Awal</em> (Insert) atau <em>Menunggu Sinkronisasi Ulang</em> (Update).</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-ink">Koreksi Data Nyangkut</td>
+                            <td class="py-4 px-6">Sulit membersihkan peserta kelas, dosen pengajar, atau transkrip tertentu dalam jumlah banyak.</td>
+                            <td class="py-4 px-6 text-ink"><strong>20 modul hapus massal + 3 subgrid granular:</strong> expand baris kelas/riwayat untuk menghapus item terpilih.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-ink">Audit Kepatuhan Semester</td>
+                            <td class="py-4 px-6">Perlu rekap manual di Excel untuk mengecek rasio dosen 1:45 dan kelas kosong dosen.</td>
+                            <td class="py-4 px-6 text-ink"><strong>6 laporan live:</strong> deteksi otomatis dosen homebase &lt; 5, DTPR &lt; homebase, rasio &gt; 1:45, dan daftar kelas tanpa dosen.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-ink">Privasi Kredensial &amp; Data</td>
+                            <td class="py-4 px-6">Aplikasi SaaS pihak ketiga mengharuskan akun PDDIKTI dikirim ke server eksternal.</td>
+                            <td class="py-4 px-6 text-ink"><strong>Lokal-First Docker:</strong> berjalan di PC/jaringan kampus sendiri dan terhubung langsung ke <code>ws/live2.php</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 4-Step HowTo -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 overflow-hidden bg-slate-200 gap-px">
+                <div class="bg-white p-7">
+                    <div class="font-mono text-xs font-bold text-brand mb-2.5">LANGKAH 01</div>
+                    <h3 class="text-base font-bold text-ink mb-2">Jalankan &amp; Login Lokal</h3>
+                    <p class="text-sm text-inkSecondary leading-relaxed">
+                        Jalankan kontainer Docker di port <code>8080</code>, lalu hubungkan akun PDDIKTI/Prodi ke alamat
+                        <code>ws/live2.php</code> Neo Feeder.
+                    </p>
+                </div>
+                <div class="bg-white p-7">
+                    <div class="font-mono text-xs font-bold text-brand mb-2.5">LANGKAH 02</div>
+                    <h3 class="text-base font-bold text-ink mb-2">Unduh Template Excel</h3>
+                    <p class="text-sm text-inkSecondary leading-relaxed">
+                        Setiap dari 22 modul import menyediakan link template Google Sheets resmi dan modal panduan isi
+                        serta 34 kamus data referensi live.
+                    </p>
+                </div>
+                <div class="bg-white p-7">
+                    <div class="font-mono text-xs font-bold text-brand mb-2.5">LANGKAH 03</div>
+                    <h3 class="text-base font-bold text-ink mb-2">Import &amp; Pra-Validasi</h3>
+                    <p class="text-sm text-inkSecondary leading-relaxed">
+                        Unggah file <code>.xls</code>/<code>.xlsx</code> (maks. 5 MB). Sistem menormalisasi tanggal,
+                        memeriksa referensi Neo Feeder, dan menampilkan error per baris di PostgreSQL.
+                    </p>
+                </div>
+                <div class="bg-white p-7">
+                    <div class="font-mono text-xs font-bold text-brand mb-2.5">LANGKAH 04</div>
+                    <h3 class="text-base font-bold text-ink mb-2">Sync &amp; Audit Laporan</h3>
+                    <p class="text-sm text-inkSecondary leading-relaxed">
+                        Klik <em>Sync Data</em> untuk mengirim batch ke Neo Feeder, lalu pantau hasilnya lewat 6 menu
+                        Rekapitulasi &amp; Audit.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pratinjau Antarmuka -->
+    <section id="pratinjau" class="py-20 lg:py-24 bg-[#fafbfd] border-b border-slate-200">
+        <div class="max-w-[1240px] mx-auto px-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-[720px]">
+                    <div class="text-xs font-bold uppercase tracking-[0.08em] text-brand">Pratinjau Antarmuka</div>
+                    <h2 class="text-[clamp(1.75rem,3vw,2.35rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.2] mt-3.5">
+                        Alur Kerja Bersih Berbasis CoreUI v5.9.0
+                    </h2>
+                    <p class="mt-3 text-[1.03125rem] text-inkSecondary leading-[1.68]">
+                        Dirancang ulang pada v1.4.3 dengan sidebar slate-navy yang rapi, layar login <em>soft
+                            utilitarian</em>, serta DataGrid interaktif untuk pra-validasi dan audit kepatuhan PDDIKTI.
+                    </p>
+                </div>
+                <span
+                    class="self-start lg:self-auto font-mono text-[11px] font-semibold px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    Tampilan Asli Aplikasi · 4 Modul Utama
+                </span>
+            </div>
+
+            <!-- Interactive Preview Switcher -->
+            <div class="bg-white border border-slate-300 shadow-frame overflow-hidden">
+                <div class="bg-ink text-slate-50 px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+                    <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                        <span class="w-[9px] h-[9px] rounded-full bg-red-500"></span>
+                        <span class="w-[9px] h-[9px] rounded-full bg-amber-500"></span>
+                        <span class="w-[9px] h-[9px] rounded-full bg-emerald-500"></span>
+                    </div>
+                    <div id="previewUrlBar"
+                        class="font-mono text-[0.78125rem] text-slate-300 bg-white/[0.08] px-3 py-1 flex-1 text-center truncate">
+                        feeder-helper.local/dashboard
+                    </div>
+                    <span id="previewRes" class="font-mono text-[11px] text-slate-400">1024 &times; 576</span>
+                </div>
+
+                <!-- Tab Controls -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200 bg-slate-50 divide-y sm:divide-y-0 sm:divide-x divide-slate-200"
+                    role="tablist" aria-label="Pilihan pratinjau antarmuka Feeder Helper">
+                    <button type="button" role="tab" aria-selected="true"
+                        class="shot-tab px-4 py-3.5 text-left transition-colors bg-white border-b-2 border-b-brand"
+                        data-src="img/feeder-helper-dashboard.webp?v=20270102"
+                        data-alt="Screenshot asli Dashboard PT dan Statistik Neo Feeder di Feeder Helper"
+                        data-url="feeder-helper.local/dashboard"
+                        data-res="1024 × 576"
+                        data-status="Screenshot Asli · feeder-helper.local"
+                        data-caption="Dashboard terhubung langsung ke Neo Feeder: merangkum profil PT, daftar prodi aktif, penugasan dosen per tahun ajaran, dan status keaktifan dosen.">
+                        <span class="block font-mono text-[10px] uppercase tracking-wider text-brand font-bold">01 · Ringkasan PT</span>
+                        <span class="block text-sm font-bold text-ink mt-0.5">Dashboard Live</span>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false"
+                        class="shot-tab px-4 py-3.5 text-left transition-colors hover:bg-white"
+                        data-src="img/feeder-helper-login.webp?v=20270101"
+                        data-alt="Screenshot asli halaman Login Koneksi ws/live2.php Feeder Helper"
+                        data-url="feeder-helper.local/"
+                        data-res="1024 × 576"
+                        data-status="Screenshot Asli · feeder-helper.local"
+                        data-caption="Layar Login soft utilitarian dilengkapi pratinjau live endpoint ws/live2.php dan pengingat keamanan agar berjalan di jaringan lokal kampus.">
+                        <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500 font-bold">02 · Autentikasi</span>
+                        <span class="block text-sm font-bold text-ink mt-0.5">Login ws/live2.php</span>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false"
+                        class="shot-tab px-4 py-3.5 text-left transition-colors hover:bg-white"
+                        data-src="img/feeder-helper-import.webp?v=20270102"
+                        data-alt="Screenshot asli halaman Import Data dan Pra-Validasi XLSX Feeder Helper"
+                        data-url="feeder-helper.local/import-data/registration"
+                        data-res="1024 × 576"
+                        data-status="Screenshot Asli · feeder-helper.local"
+                        data-caption="Halaman Import Data menampilkan form unggah Excel (.xls/.xlsx), unduh template, panduan singkat per kolom, serta kolom Neo Feeder Status &amp; Errors sebelum sinkronisasi.">
+                        <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500 font-bold">03 · Staging XLSX</span>
+                        <span class="block text-sm font-bold text-ink mt-0.5">Import &amp; Pra-Validasi</span>
+                    </button>
+
+                    <button type="button" role="tab" aria-selected="false"
+                        class="shot-tab px-4 py-3.5 text-left transition-colors hover:bg-white"
+                        data-src="img/feeder-helper-audit.webp?v=20270102"
+                        data-alt="Screenshot asli laporan Audit Rasio Dosen dan Mahasiswa Feeder Helper"
+                        data-url="feeder-helper.local/report/lecturer-ratio"
+                        data-res="1024 × 576"
+                        data-status="Screenshot Asli · feeder-helper.local"
+                        data-caption="Audit Rasio Dosen &amp; Mahasiswa menghitung jumlah dosen homebase, DTPR, dan rasio per prodi—serta otomatis menandai jika DTPR &lt; homebase, homebase &lt; 5, atau rasio &gt; 1:45.">
+                        <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500 font-bold">04 · Rekap &amp; Audit</span>
+                        <span class="block text-sm font-bold text-ink mt-0.5">Audit Rasio Dosen</span>
+                    </button>
+                </div>
+
+                <!-- Image Stage -->
+                <div class="bg-slate-100 p-3 sm:p-5">
+                    <img id="previewImg" src="img/feeder-helper-dashboard.webp?v=20270102"
+                        alt="Screenshot asli Dashboard PT dan Statistik Neo Feeder di Feeder Helper" width="1024" height="576"
+                        class="w-full h-auto aspect-video object-cover border border-slate-200 bg-white block">
+                </div>
+
+                <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-inkSecondary">
+                    <p id="previewCaption">
+                        Dashboard terhubung langsung ke Neo Feeder: merangkum profil PT, daftar prodi aktif, penugasan dosen per tahun ajaran, dan status keaktifan dosen.
+                    </p>
+                    <span id="previewStatus" class="font-mono text-slate-400 shrink-0">Screenshot Asli · feeder-helper.local</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nilai Jual Teknis (Dark Contrast Band) -->
+    <section id="keunggulan" class="py-16 lg:py-20 bg-ink text-white border-b border-slate-800">
+        <div class="max-w-[1240px] mx-auto px-6">
+            <div class="max-w-2xl mb-11">
+                <div class="text-xs font-bold uppercase tracking-[0.08em] text-blue-400">Keunggulan Arsitektur</div>
+                <h2 class="text-2xl lg:text-3xl font-extrabold tracking-[-0.025em] mt-2.5">
+                    Dirancang Khusus untuk Realita Data Akademik di Indonesia
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-9">
+                <div class="border-t border-slate-800 pt-6">
+                    <div class="font-mono text-xs text-emerald-400 uppercase tracking-wider mb-2">01 · Pra-Validasi Lokal</div>
+                    <h3 class="text-lg font-bold mb-2">Deteksi Error Sebelum Sinkronisasi</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Setiap baris Excel diperiksa terhadap data live Neo Feeder (NIM ganda, prodi, mata kuliah
+                        kurikulum, kelas kuliah, hingga skala nilai). Pesan error lama otomatis dibersihkan ketika
+                        sinkronisasi ulang berhasil.
+                    </p>
+                </div>
+
+                <div class="border-t border-slate-800 pt-6">
+                    <div class="font-mono text-xs text-blue-400 uppercase tracking-wider mb-2">02 · Toleran Format Excel</div>
+                    <h3 class="text-lg font-bold mb-2">Normalisasi Tanggal &amp; Karakter</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Mendukung banyak format tanggal (<code>Y-m-d</code>, <code>d-m-Y</code>, <code>d/m/Y</code>,
+                        dll.), menghapus tanda petik awal (<code>'</code>) pada NIK/NISN/NIM/kode wilayah, serta
+                        <em>trim</em> spasi berlebih secara otomatis.
+                    </p>
+                </div>
+
+                <div class="border-t border-slate-800 pt-6">
+                    <div class="font-mono text-xs text-amber-400 uppercase tracking-wider mb-2">03 · Skala Ribuan Baris</div>
+                    <h3 class="text-lg font-bold mb-2">PostgreSQL 18 JSONB &amp; Chunk 500</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Staging lokal menggunakan PostgreSQL 18 dengan kolom <code>JSONB</code> berparameter aman (anti
+                        SQL injection pada tanda petik), batch insert 500 baris, dan <code>set_time_limit(0)</code>.
+                    </p>
+                </div>
+
+                <div class="border-t border-slate-800 pt-6">
+                    <div class="font-mono text-xs text-emerald-400 uppercase tracking-wider mb-2">04 · Hapus Granular</div>
+                    <h3 class="text-lg font-bold mb-2">Bersihkan Data Tanpa Hapus Induk</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Tak perlu menghapus seluruh kelas kuliah atau riwayat studi. Buka subgrid untuk memilih dan
+                        menghapus peserta kelas, dosen pengajar, atau item transkrip tertentu langsung ke API.
+                    </p>
+                </div>
+
+                <div class="border-t border-slate-800 pt-6">
+                    <div class="font-mono text-xs text-blue-400 uppercase tracking-wider mb-2">05 · Kepatuhan PDDIKTI</div>
+                    <h3 class="text-lg font-bold mb-2">Audit Rasio &amp; Kelas Kosong</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Laporan Rasio Dosen mengkalkulasi jumlah mahasiswa aktif, homebase aktif, dan DTPR—menandai
+                        otomatis jika homebase &lt; 5, DTPR &lt; homebase, atau rasio melampaui <code>1 : 45</code>.
+                    </p>
+                </div>
+
+                <div class="border-t border-slate-800 pt-6">
+                    <div class="font-mono text-xs text-amber-400 uppercase tracking-wider mb-2">06 · Token &amp; Keamanan Sesi</div>
+                    <h3 class="text-lg font-bold mb-2">Auto-Refresh Token &amp; Lokal-First</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Kredensial PDDIKTI hanya disimpan di session saat aktif dan terhubung langsung ke
+                        <code>ws/live2.php</code>. Token otomatis diperbarui jika terjadi <code>error_code 100</code>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Matriks Lengkap Fitur & Modul -->
+    <section id="modul" class="py-20 lg:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-[1240px] mx-auto px-6">
+            <div class="max-w-[820px] mb-12">
+                <div class="text-xs font-bold uppercase tracking-[0.08em] text-brand">Inventaris Fitur Lengkap</div>
+                <h2 class="text-[clamp(1.75rem,3vw,2.35rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.2] mt-3.5">
+                    Cakupan Modul Import, Hapus Data, Audit &amp; Referensi
+                </h2>
+                <p class="mt-3.5 text-[1.03125rem] text-inkSecondary leading-[1.68]">
+                    Berikut daftar modul yang tersedia langsung di dalam kode sumber Feeder Helper v1.4.3 untuk memenuhi
+                    kebutuhan pelaporan semester perguruan tinggi ke PDDIKTI.
+                </p>
+            </div>
+
+            <!-- 22 Modul Import -->
+            <div class="mb-12">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <h3 class="text-xl font-extrabold text-ink">A. 22 Modul Import &amp; Sinkronisasi Excel (.xls/.xlsx)</h3>
+                    <span class="font-mono text-xs font-semibold px-2.5 py-1 bg-blue-50 text-brand border border-blue-200">
+                        Semua dilengkapi template Google Sheets
+                    </span>
+                </div>
+
+                <div class="grid md:grid-cols-2 border border-slate-200 overflow-hidden bg-slate-200 gap-px">
+                    <div class="bg-white p-6">
+                        <div class="font-mono text-xs font-bold text-brand mb-3 uppercase tracking-wider">1. Mahasiswa &amp; Registrasi (5 Modul)</div>
+                        <ul class="space-y-2 text-sm text-inkSecondary">
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Data Mahasiswa:</strong> Biodata mahasiswa, NIK/NISN, wilayah, kewarganegaraan (<code>Insert/UpdateBiodataMahasiswa</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Riwayat Pendidikan Mahasiswa:</strong> NIM, prodi, jalur daftar, jenis pendaftaran, pembiayaan (<code>Insert/UpdateRiwayatPendidikanMahasiswa</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Nilai Transfer Mahasiswa Pindahan:</strong> Konversi nilai MK asal ke MK prodi tujuan (<code>Insert/UpdateNilaiTransferPendidikanMahasiswa</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Prestasi Mahasiswa:</strong> Jenis, tingkat, peringkat, dan penyelenggara prestasi (<code>Insert/UpdatePrestasiMahasiswa</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Mahasiswa Lulus / Drop Out:</strong> Jenis keluar, tanggal keluar, SK yudisium, IPK, dan nomor ijazah/PISN (<code>Insert/UpdateMahasiswaLulusDO</code>).</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6">
+                        <div class="font-mono text-xs font-bold text-brand mb-3 uppercase tracking-wider">2. Kurikulum, Mata Kuliah &amp; Periode (7 Modul)</div>
+                        <ul class="space-y-2 text-sm text-inkSecondary">
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Periode Perkuliahan:</strong> Pengelolaan semester aktif &amp; target mahasiswa baru (<code>Insert/UpdatePeriodePerkuliahan</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Skala Penilaian:</strong> Bobot nilai huruf dan indeks per program studi (<code>Insert/UpdateSkalaNilaiProdi</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Kurikulum:</strong> Kurikulum prodi dan jumlah SKS lulus wajib/pilihan (<code>Insert/UpdateKurikulum</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Mata Kuliah:</strong> Master mata kuliah beserta rincian bobot SKS &amp; flag dokumen (<code>Insert/UpdateMataKuliah</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Mata Kuliah Kurikulum:</strong> Pemetaan MK ke kurikulum, semester paket, &amp; status wajib/pilihan (<code>Insert/UpdateMatkulKurikulum</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Substansi Kuliah:</strong> Pengelolaan substansi ajar per prodi (<code>Insert/UpdateSubstansiKuliah</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Rencana Pembelajaran (RPS):</strong> Pertemuan dan materi pembelajaran per mata kuliah (<code>Insert/UpdateRencanaPembelajaran</code>).</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6">
+                        <div class="font-mono text-xs font-bold text-brand mb-3 uppercase tracking-wider">3. Perkuliahan, KRS, KHS &amp; AKM (5 Modul)</div>
+                        <ul class="space-y-2 text-sm text-inkSecondary">
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Kelas Perkuliahan:</strong> Pembukaan kelas per prodi, MK, dan semester (<code>Insert/UpdateKelasKuliah</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Dosen Pengajar Kelas Perkuliahan:</strong> Penugasan dosen pengajar, SKS, dan jenis evaluasi (<code>Insert/UpdateDosenPengajarKelasKuliah</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Peserta Kelas Kuliah / KRS:</strong> Pendaftaran mahasiswa ke kelas perkuliahan (<code>InsertPesertaKelasKuliah</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Nilai Perkuliahan / KHS:</strong> Pembaruan nilai angka, nilai huruf, dan validasi indeks prodi (<code>UpdateNilaiPerkuliahanKelas</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Aktivitas Kuliah Mahasiswa (AKM):</strong> Status semester, IPS, IPK, SKS semester, SKS total, &amp; UKT/pembiayaan (<code>Insert/UpdatePerkuliahanMahasiswa</code>).</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6">
+                        <div class="font-mono text-xs font-bold text-brand mb-3 uppercase tracking-wider">4. Aktivitas Mahasiswa &amp; Kampus Merdeka / MBKM (5 Modul)</div>
+                        <ul class="space-y-2 text-sm text-inkSecondary">
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Aktivitas Mahasiswa:</strong> Skripsi, tugas akhir, KKN, magang, atau pertukaran pelajar beserta SK tugas (<code>Insert/UpdateAktivitasMahasiswa</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Anggota Aktivitas Mahasiswa:</strong> Pemetaan anggota kelompok/individu berdasarkan NIM (<code>InsertAnggotaAktivitasMahasiswa</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Pembimbing Aktivitas Mahasiswa:</strong> Pemetaan dosen pembimbing berdasarkan NIDN &amp; kategori kegiatan (<code>InsertBimbingMahasiswa</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Penguji Aktivitas Mahasiswa:</strong> Pemetaan dosen penguji tugas akhir/aktivitas berdasarkan NIDN (<code>InsertUjiMahasiswa</code>).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fas fa-check text-brand mt-1 text-xs"></i><span><strong>Konversi Aktivitas Kampus Merdeka:</strong> Rekognisi SKS dan nilai kegiatan MBKM ke mata kuliah prodi (<code>Insert/UpdateKonversiKampusMerdeka</code>).</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete + Report + Inspection + Reference -->
+            <div class="grid lg:grid-cols-3 gap-7">
+                <!-- Hapus Data -->
+                <div class="bg-slate-50 border border-slate-200 p-7">
+                    <div class="font-mono text-xs font-bold text-brand mb-2">B. MANAJEMEN HAPUS DATA</div>
+                    <h3 class="text-lg font-bold text-ink mb-3">20 Modul Hapus Massal + 3 Subgrid Granular</h3>
+                    <p class="text-sm text-inkSecondary leading-relaxed mb-4">
+                        Seluruh entitas utama tersedia untuk pembersihan data langsung ke Neo Feeder melalui DataGrid
+                        selektif (centang banyak sekaligus):
+                    </p>
+                    <ul class="space-y-2 text-xs text-inkSecondary leading-relaxed">
+                        <li>&bull; Mahasiswa, Riwayat Pendidikan, Nilai Transfer, Prestasi, &amp; Lulus/DO</li>
+                        <li>&bull; Kurikulum, Mata Kuliah, MK Kurikulum, Substansi, RPS, &amp; <strong>Rencana Evaluasi</strong></li>
+                        <li>&bull; Kelas Perkuliahan, AKM, Aktivitas, Anggota, Pembimbing, Penguji, &amp; Konversi MBKM</li>
+                        <li>&bull; Skala Nilai &amp; Periode Perkuliahan</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-slate-200 text-xs text-ink">
+                        <strong>Subgrid Granular:</strong> Hapus <em>Peserta Kelas</em> atau <em>Dosen Pengajar</em> di
+                        dalam baris Kelas Perkuliahan, serta hapus <em>Transkrip</em> di dalam Riwayat Pendidikan.
+                    </div>
+                </div>
+
+                <!-- Rekapitulasi & Audit -->
+                <div class="bg-slate-50 border border-slate-200 p-7">
+                    <div class="font-mono text-xs font-bold text-brand mb-2">C. REKAPITULASI &amp; AUDIT</div>
+                    <h3 class="text-lg font-bold text-ink mb-3">6 Laporan Kepatuhan &amp; Inspeksi Live</h3>
+                    <ul class="space-y-2.5 text-sm text-inkSecondary leading-relaxed mb-4">
+                        <li><strong>1. Rekap Pelaporan:</strong> Jumlah maba, kelas, KRS, AKM, &amp; nilai per prodi/semester.</li>
+                        <li><strong>2. Jumlah Dosen:</strong> Sebaran dosen homebase vs non-homebase per prodi.</li>
+                        <li><strong>3. Rasio Dosen &amp; Mahasiswa:</strong> Audit otomatis ambang batas 5 dosen homebase, DTPR, dan rasio <code>1 : 45</code>.</li>
+                        <li><strong>4. Jumlah Mahasiswa:</strong> Rincian aktif, cuti, non-aktif, &amp; <em>double degree</em>.</li>
+                        <li><strong>5. Rekap IPS Mahasiswa:</strong> Pemantauan IPS per program studi &amp; periode.</li>
+                        <li><strong>6. Rekap Kelas Perkuliahan:</strong> Persentase kelas terisi dosen &amp; daftar kelas yang belum memiliki dosen pengajar.</li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-slate-200 text-xs text-ink">
+                        <strong>Inspeksi Live:</strong> Menu <em>Dosen</em> (8 subgrid riwayat lengkap), <em>Penugasan Dosen</em>, dan <em>Mahasiswa</em> (4 subgrid detail).
+                    </div>
+                </div>
+
+                <!-- 34 Data Referensi -->
+                <div class="bg-slate-50 border border-slate-200 p-7">
+                    <div class="font-mono text-xs font-bold text-brand mb-2">D. KAMUS DATA REFERENSI</div>
+                    <h3 class="text-lg font-bold text-ink mb-3">34 Endpoint Referensi Live Neo Feeder</h3>
+                    <p class="text-sm text-inkSecondary leading-relaxed mb-4">
+                        Operator tidak perlu menebak ID atau kode referensi saat mengisi template Excel. Menu Data
+                        Referensi mengambil kamus resmi secara langsung:
+                    </p>
+                    <p class="text-xs text-inkSecondary leading-relaxed">
+                        <code>GetAllPT</code>, <code>GetProdi</code>, <code>GetFakultas</code>, <code>GetListDosen</code>,
+                        <code>GetAgama</code>, <code>GetNegara</code>, <code>GetWilayah</code> (lengkap dengan nama
+                        kabupaten/kota induk), <code>GetSemester</code>, <code>GetTahunAjaran</code>,
+                        <code>GetJalurMasuk</code>, <code>GetJenisPendaftaran</code>, <code>GetJenisEvaluasi</code>,
+                        <code>GetJenisKeluar</code>, <code>GetPembiayaan</code>, <code>GetPekerjaan</code>,
+                        <code>GetPenghasilan</code>, <code>GetJenisPrestasi</code>, <code>GetTingkatPrestasi</code>,
+                        <code>GetJenisAktivitasMahasiswa</code>, <code>GetKategoriKegiatan</code>, dan referensi SDM/dosen lainnya.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stack Teknologi & Ekosistem Rector.id -->
+    <section id="arsitektur" class="py-20 lg:py-24 bg-[#fafbfd] border-b border-slate-200">
+        <div class="max-w-[1240px] mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-7">
+                    <div class="text-xs font-bold uppercase tracking-[0.08em] text-brand mb-3">Spesifikasi Teknis</div>
+                    <h2 class="text-[clamp(1.75rem,3vw,2.35rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.2] mb-4">
+                        Stack Teknologi Terbuka &amp; Mudah Dipelihara
+                    </h2>
+                    <p class="text-inkSecondary text-sm sm:text-base leading-relaxed mb-6">
+                        Dibangun tanpa ketergantungan build tool rumit di sisi frontend sehingga tim IT kampus dapat
+                        membaca, mengaudit, maupun menyesuaikan alur validasi dengan mudah.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 border border-slate-200 overflow-hidden bg-slate-200 gap-px">
+                        <div class="bg-white p-5">
+                            <div class="font-mono text-xs text-brand font-bold mb-1">Backend &amp; Framework</div>
+                            <div class="font-bold text-ink text-sm">PHP 8.5 &amp; CodeIgniter 4.7.6</div>
+                            <p class="text-xs text-inkSecondary mt-1">Berjalan pada image resmi <code>php:8.5-apache</code> dengan <code>max_execution_time=3600</code> dan batas upload PHP 20 MB (validasi XLSX 5 MB).</p>
+                        </div>
+                        <div class="bg-white p-5">
+                            <div class="font-mono text-xs text-brand font-bold mb-1">Staging Database</div>
+                            <div class="font-bold text-ink text-sm">PostgreSQL 18 (JSONB)</div>
+                            <p class="text-xs text-inkSecondary mt-1">22 tabel staging fleksibel berformat <code>JSONB</code> dengan <code>JSONB_STRIP_NULLS</code> dan parameter binding aman.</p>
+                        </div>
+                        <div class="bg-white p-5">
+                            <div class="font-mono text-xs text-brand font-bold mb-1">Spreadsheet Engine</div>
+                            <div class="font-bold text-ink text-sm">PhpSpreadsheet 5.12</div>
+                            <p class="text-xs text-inkSecondary mt-1">Membaca file <code>.xls</code> &amp; <code>.xlsx</code>, mengiterasi sel terformat, dan memproses batch 500 baris per chunk.</p>
+                        </div>
+                        <div class="bg-white p-5">
+                            <div class="font-mono text-xs text-brand font-bold mb-1">Antarmuka Pengguna</div>
+                            <div class="font-bold text-ink text-sm">CoreUI v5.9.0 &amp; Vanilla JS</div>
+                            <p class="text-xs text-inkSecondary mt-1">Bootstrap 5, DataGrid custom, notifikasi Toast interaktif, dan kode JavaScript ES6+ yang ringan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white border border-slate-200 p-7">
+                    <div class="font-mono text-xs text-brand font-bold uppercase tracking-wider mb-2">Keterhubungan Ekosistem</div>
+                    <h3 class="text-xl font-bold text-ink mb-3">Mandiri atau Terhubung ke SIAKAD &amp; Rector Suite</h3>
+                    <p class="text-sm text-inkSecondary leading-relaxed mb-5">
+                        Feeder Helper dapat digunakan oleh perguruan tinggi mana pun—baik yang masih mengelola rekap
+                        akademik secara manual di Excel, maupun yang sudah memiliki SIAKAD internal dan membutuhkan alat
+                        validasi serta perbaikan data PDDIKTI yang cepat.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-4 bg-slate-50 border border-slate-200">
+                            <div class="font-bold text-ink">Terhubung dengan Rector Suite</div>
+                            <p class="text-xs text-inkSecondary mt-1">
+                                Platform SaaS <a href="index.html#produk" class="text-brand font-semibold hover:underline">Rector Suite</a> menyiapkan 21 format ekspor Excel yang selaras dengan struktur modul Feeder Helper.
+                            </p>
+                        </div>
+                        <div class="p-4 bg-slate-50 border border-slate-200">
+                            <div class="font-bold text-ink">Butuh Integrasi API Langsung?</div>
+                            <p class="text-xs text-inkSecondary mt-1">
+                                Jika ingin menghubungkan SIAKAD lama langsung ke Neo Feeder tanpa proses unggah Excel, pelajari layanan
+                                <a href="jasa-konsultan-siakad.html" class="text-brand font-semibold hover:underline">Jasa Konsultan SIAKAD &amp; Integrasi PDDIKTI &rarr;</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panduan Instalasi & Konfigurasi Docker -->
+    <section id="instalasi" class="py-20 lg:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-[1240px] mx-auto px-6">
+            <div class="max-w-[820px] mb-11">
+                <div class="text-xs font-bold uppercase tracking-[0.08em] text-brand">Deployment Cepat</div>
+                <h2 class="text-[clamp(1.75rem,3vw,2.35rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.2] mt-3.5">
+                    Panduan Instalasi Docker (Linux, macOS &amp; Windows)
+                </h2>
+                <p class="mt-3.5 text-[1.03125rem] text-inkSecondary leading-[1.68]">
+                    Paket rilis sudah menyertakan konfigurasi Docker Compose serta file <code>PANDUAN-INSTALASI.pdf</code>.
+                    Pastikan Docker Engine v2+ / Docker Desktop sudah terpasang di perangkat Anda.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-7 mb-8">
+                <!-- Skenario 1 -->
+                <article class="bg-[#fafbfd] border border-slate-200 p-7">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="font-mono text-xs font-bold text-brand uppercase tracking-wider">Skenario 01 · PC / Server Berbeda</span>
+                        <span class="font-mono text-[11px] px-2.5 py-0.5 bg-white border border-slate-200 text-slate-600">Via IP LAN</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-ink mb-2.5">Neo Feeder &amp; Feeder Helper di Perangkat Terpisah</h3>
+                    <ol class="space-y-2.5 text-sm text-inkSecondary list-decimal pl-5 mb-5">
+                        <li>Ekstrak paket rilis Feeder Helper.</li>
+                        <li><strong>Windows:</strong> klik ganda file <code>start.bat</code>.<br><strong>Linux / macOS:</strong> jalankan <code>./start.sh</code> di terminal.</li>
+                        <li>Buka browser dan akses <code>http://localhost:8080</code>.</li>
+                        <li>Saat login, isi <strong>Host Neo Feeder</strong> dengan IP komputer Neo Feeder (mis. <code>http://192.168.1.50</code>) dan Port <code>8100</code> atau <code>3003</code>.</li>
+                    </ol>
+                </article>
+
+                <!-- Skenario 2 -->
+                <article class="bg-[#fafbfd] border border-slate-200 p-7">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="font-mono text-xs font-bold text-brand uppercase tracking-wider">Skenario 02 · Satu PC / Server Sama</span>
+                        <span class="font-mono text-[11px] px-2.5 py-0.5 bg-white border border-slate-200 text-slate-600">Docker Network</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-ink mb-2.5">Berbagi Docker Network dengan Neo Feeder</h3>
+                    <ol class="space-y-2.5 text-sm text-inkSecondary list-decimal pl-5 mb-5">
+                        <li>Hapus <code>docker-compose.yml</code> bawaan, lalu ubah nama <code>docker-compose-alternative.txt</code> menjadi <code>docker-compose.yml</code>.</li>
+                        <li>Cek nama network Neo Feeder lewat <code>docker network ls</code> (contoh: <code>neofeeder_app-network</code>), lalu sesuaikan pada <code>docker-compose.yml</code>.</li>
+                        <li>Jalankan <code>./start.sh</code> atau <code>start.bat</code>, lalu buka <code>http://localhost:8080</code>.</li>
+                        <li>Saat login, isi <strong>Host Neo Feeder</strong> dengan <code>app-pddikti</code> dan Port <code>8100</code> atau <code>3003</code>.</li>
+                    </ol>
+                </article>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 p-5 flex items-start gap-3.5 text-sm text-inkSecondary">
+                <i class="fas fa-shield-alt text-amber-700 mt-1 shrink-0"></i>
+                <div>
+                    <strong class="text-ink">Catatan Operasional &amp; Keamanan:</strong> Demi keamanan kredensial Neo Feeder,
+                    jalankan Feeder Helper secara lokal (<code>localhost</code>) atau di jaringan internal kampus—bukan di
+                    server publik. Perlu diketahui juga bahwa skrip <code>start.sh</code> dan <code>start.bat</code>
+                    menjalankan <code>docker compose down -v</code> sebelum menyalakan container baru, sehingga tabel
+                    staging lokal akan dimulai ulang dalam keadaan bersih (data di Neo Feeder tetap aman).
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lisensi & Changelog -->
+    <section id="lisensi" class="py-20 lg:py-24 bg-[#fafbfd] border-b border-slate-200">
+        <div class="max-w-[1240px] mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <div class="lg:col-span-7 bg-white border border-slate-200 p-8 lg:p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-emerald-700 mb-3">
+                            <i class="fas fa-balance-scale"></i>
+                            <span>Rector Software License</span>
+                        </div>
+                        <h2 class="text-2xl lg:text-3xl font-extrabold text-ink tracking-[-0.025em] mb-4">
+                            Gratis untuk Kampus, Bebas Jasa Implementasi
+                        </h2>
+                        <p class="text-sm sm:text-base text-inkSecondary leading-relaxed mb-6">
+                            Feeder Helper didistribusikan secara gratis di bawah <strong>Rector Software License</strong>
+                            (<code>Copyright &copy; 2026 Anton Sofyan / rector.id</code>) dan memanfaatkan CodeIgniter 4
+                            berlisensi MIT.
+                        </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <div class="bg-slate-50 border border-slate-200 p-4">
+                            <div class="font-bold text-ink text-sm mb-1">1. Penggunaan Bebas</div>
+                            <p class="text-xs text-inkSecondary leading-relaxed">Boleh dipakai, dimodifikasi, disalin, dan disebarluaskan gratis untuk operasional internal organisasi mana pun.</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-4">
+                            <div class="font-bold text-ink text-sm mb-1">2. Dilarang Dijual</div>
+                            <p class="text-xs text-inkSecondary leading-relaxed">Dilarang menjual, menjual ulang, melisensikan berbayar, atau memungut biaya atas software maupun modifikasinya.</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-4">
+                            <div class="font-bold text-ink text-sm mb-1">3. Jasa Diperbolehkan</div>
+                            <p class="text-xs text-inkSecondary leading-relaxed">Diperbolehkan memungut biaya jasa terkait seperti instalasi, setup, hosting, pelatihan, dan dukungan teknis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white border border-slate-200 p-8 lg:p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-bold text-brand uppercase tracking-wider">Changelog Terkini</span>
+                            <span class="font-mono text-xs font-semibold px-2.5 py-0.5 bg-blue-50 text-brand border border-blue-200">v1.4.3 · 29 Nov 2026</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-inkSecondary leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-shield-alt text-emerald-600 mt-1 text-xs shrink-0"></i>
+                                <span><strong>Keamanan:</strong> Perbaikan validasi sesi pada <code>Login::verify</code> dan parameterized binding JSONB pada <code>BaseModel::update()</code>.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-sync-alt text-brand mt-1 text-xs shrink-0"></i>
+                                <span><strong>Sinkronisasi &amp; Import:</strong> Pencegahan retry ganda mutasi API, perbaikan indeks template aktivitas mahasiswa, serta pembersihan pesan error lama otomatis saat re-sync sukses.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-layer-group text-brand mt-1 text-xs shrink-0"></i>
+                                <span><strong>Stack &amp; Antarmuka:</strong> Upgrade ke PHP 8.5, PostgreSQL 18, CodeIgniter 4.7.6, desain ulang login <em>soft utilitarian</em> dengan live preview endpoint, dan sidebar slate-navy.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
+                        <strong>Disklaimer:</strong> Feeder Helper adalah aplikasi pihak ketiga independen dan bukan produk
+                        resmi Kemdiktisaintek maupun PDDIKTI. Kebenaran data akademik yang disinkronkan tetap menjadi
+                        tanggung jawab institusi pengguna.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 lg:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="mb-11">
+                <div class="text-xs font-bold uppercase tracking-[0.08em] text-brand">Tanya Jawab</div>
+                <h2 class="text-[clamp(1.75rem,3vw,2.35rem)] font-extrabold text-ink tracking-[-0.025em] leading-[1.2] mt-3.5 mb-3">
+                    Pertanyaan Umum Seputar Feeder Helper
+                </h2>
+                <p class="text-inkSecondary text-sm sm:text-base">
+                    Jawaban ringkas untuk pertanyaan teknis yang paling sering diajukan operator PDDIKTI dan tim IT kampus.
+                </p>
+            </div>
+
+            <div class="border border-slate-200 divide-y divide-slate-200 bg-white">
+                <details class="group p-6" open>
+                    <summary
+                        class="flex items-center justify-between gap-4 font-bold text-ink text-[0.96875rem] cursor-pointer list-none">
+                        <span>Apakah Feeder Helper benar-benar gratis dan bagaimana ketentuan lisensinya?</span>
+                        <i
+                            class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </summary>
+                    <p class="text-[0.90625rem] text-inkSecondary leading-[1.68] mt-3 pr-6">
+                        <strong>Ya.</strong> Feeder Helper didistribusikan gratis di bawah <strong>Rector Software License</strong>.
+                        Kampus bebas menggunakan, memodifikasi, dan menyebarkan kembali tanpa biaya lisensi. Software
+                        dilarang untuk diperjualbelikan atau dikomersialkan ulang, sementara jasa instalasi, setup,
+                        pelatihan, dan dukungan teknis diperbolehkan.
+                    </p>
+                </details>
+
+                <details class="group p-6">
+                    <summary
+                        class="flex items-center justify-between gap-4 font-bold text-ink text-[0.96875rem] cursor-pointer list-none">
+                        <span>Port dan host apa yang digunakan saat login ke Neo Feeder?</span>
+                        <i
+                            class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </summary>
+                    <p class="text-[0.90625rem] text-inkSecondary leading-[1.68] mt-3 pr-6">
+                        Gunakan username dan password akun PDDIKTI/Prodi yang sama dengan login Neo Feeder Anda. Untuk
+                        port, gunakan <code>8100</code> atau <code>3003</code> sesuai konfigurasi Neo Feeder. Untuk host,
+                        isi <code>app-pddikti</code> jika Feeder Helper berjalan di satu PC/Docker network dengan Neo
+                        Feeder, atau isi alamat IP Neo Feeder jika berjalan di PC berbeda.
+                    </p>
+                </details>
+
+                <details class="group p-6">
+                    <summary
+                        class="flex items-center justify-between gap-4 font-bold text-ink text-[0.96875rem] cursor-pointer list-none">
+                        <span>Apakah Feeder Helper otomatis melakukan Insert dan Update data ke Neo Feeder?</span>
+                        <i
+                            class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </summary>
+                    <p class="text-[0.90625rem] text-inkSecondary leading-[1.68] mt-3 pr-6">
+                        <strong>Ya.</strong> Saat berkas Excel diimpor, sistem memeriksa ketersediaan record di Neo
+                        Feeder dan menandainya sebagai <em>Siap Sinkronisasi Awal</em> (Insert) atau <em>Menunggu
+                            Sinkronisasi Ulang</em> (Update). Sebagian besar modul mendukung Insert &amp; Update otomatis,
+                        modul relasional (KRS, anggota, pembimbing, penguji) melakukan Insert, dan Nilai Perkuliahan /
+                        KHS melakukan Update nilai.
+                    </p>
+                </details>
+
+                <details class="group p-6">
+                    <summary
+                        class="flex items-center justify-between gap-4 font-bold text-ink text-[0.96875rem] cursor-pointer list-none">
+                        <span>Format dan batas ukuran file Excel apa yang didukung saat impor?</span>
+                        <i
+                            class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </summary>
+                    <p class="text-[0.90625rem] text-inkSecondary leading-[1.68] mt-3 pr-6">
+                        Feeder Helper mendukung berkas <code>.xls</code> dan <code>.xlsx</code> (diproses melalui
+                        PhpSpreadsheet 5.12) dengan batas ukuran <strong>5 MB per file</strong> agar proses pra-validasi
+                        referensi ke Web Service Neo Feeder dan penyimpanan batch 500 baris di PostgreSQL tetap cepat
+                        serta stabil.
+                    </p>
+                </details>
+
+                <details class="group p-6">
+                    <summary
+                        class="flex items-center justify-between gap-4 font-bold text-ink text-[0.96875rem] cursor-pointer list-none">
+                        <span>Apakah aman memasukkan username dan password Neo Feeder ke Feeder Helper?</span>
+                        <i
+                            class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </summary>
+                    <p class="text-[0.90625rem] text-inkSecondary leading-[1.68] mt-3 pr-6">
+                        Feeder Helper berjalan di kontainer Docker lokal kampus Anda (<code>localhost</code> atau LAN
+                        internal). Kredensial hanya disimpan pada sesi aktif (<em>session</em>) selama digunakan untuk
+                        memanggil endpoint <code>ws/live2.php</code> Neo Feeder dan tidak dikirim ke server cloud pihak
+                        ketiga mana pun.
+                    </p>
+                </details>
+
+                <details class="group p-6">
+                    <summary
+                        class="flex items-center justify-between gap-4 font-bold text-ink text-[0.96875rem] cursor-pointer list-none">
+                        <span>Apakah Feeder Helper bisa menghapus data yang terlanjur salah masuk di Neo Feeder?</span>
+                        <i
+                            class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </summary>
+                    <p class="text-[0.90625rem] text-inkSecondary leading-[1.68] mt-3 pr-6">
+                        <strong>Bisa.</strong> Tersedia <strong>20 modul Hapus Data</strong> massal langsung ke Neo
+                        Feeder. Khusus pada <em>Kelas Perkuliahan</em>, Anda dapat membuka subgrid untuk menghapus
+                        <em>Peserta Kelas</em> atau <em>Dosen Pengajar</em> tertentu, dan pada <em>Riwayat Pendidikan
+                            Mahasiswa</em> untuk menghapus item <em>Transkrip Mahasiswa</em> secara selektif.
+                    </p>
+                </details>
+
+                <details class="group p-6">
+                    <summary
+                        class="flex items-center justify-between gap-4 font-bold text-ink text-[0.96875rem] cursor-pointer list-none">
+                        <span>Bagaimana jika kampus ingin integrasi otomatis dari SIAKAD ke Neo Feeder atau butuh pendampingan?</span>
+                        <i
+                            class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </summary>
+                    <p class="text-[0.90625rem] text-inkSecondary leading-[1.68] mt-3 pr-6">
+                        Feeder Helper tetap efektif sebagai alat validasi, audit, dan koreksi cepat operator. Namun jika
+                        kampus ingin mengotomatisasi sinkronisasi langsung dari database SIAKAD ke API Neo Feeder atau
+                        memerlukan pembersihan data historis, silakan cek layanan
+                        <a href="jasa-konsultan-siakad.html" class="text-brand font-semibold hover:underline">Jasa Konsultan SIAKAD &amp; Integrasi Neo Feeder</a>.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download & Community CTA -->
+    <section id="unduh" class="py-[72px] bg-[#fafbfd]">
+        <div class="max-w-[1240px] mx-auto px-6">
+            <div
+                class="bg-[linear-gradient(135deg,#0b1324_0%,#172554_100%)] text-white p-7 lg:p-11 shadow-frame grid lg:grid-cols-12 gap-9 items-center">
+                <div class="lg:col-span-8">
+                    <div class="text-xs font-bold uppercase tracking-[0.08em] text-blue-300">
+                        Mulai Gunakan Sekarang
+                    </div>
+                    <h2
+                        class="text-[clamp(1.65rem,2.8vw,2.25rem)] font-extrabold text-white mt-3.5 leading-[1.18] tracking-[-0.025em]">
+                        Unduh Feeder Helper v1.4.3 &amp; Gabung Komunitas Kampus
+                    </h2>
+                    <p class="mt-3.5 text-slate-300 text-[0.96875rem] leading-[1.65] max-w-2xl">
+                        Paket unduhan sudah mencakup source code, Dockerfile PHP 8.5 + PostgreSQL 18, skrip
+                        <code>start.sh</code> / <code>start.bat</code>, serta <code>PANDUAN-INSTALASI.pdf</code>. Butuh
+                        bantuan setup atau kustomisasi SIAKAD kampus? Hubungi kami langsung.
+                    </p>
+
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="https://drive.google.com/drive/folders/1BmMdJvDh20vUlaDxOxJaROsmKXbSXvq4?usp=sharing"
+                            target="_blank" rel="noopener"
+                            class="inline-flex items-center gap-2 bg-brand text-white px-[22px] py-[13px] font-semibold text-[0.9375rem] leading-none shadow-btn-primary hover:bg-brandHover hover:-translate-y-px transition-all">
+                            <i class="fas fa-download text-xs"></i>
+                            Download Feeder Helper v1.4.3
+                        </a>
+                        <a href="https://t.me/+nOK1naYX0TE5NTFl" target="_blank" rel="noopener"
+                            class="inline-flex items-center gap-2 bg-white/[0.08] text-white border border-white/25 px-[22px] py-[13px] font-semibold text-[0.9375rem] leading-none hover:bg-white/[0.16] hover:border-white/40 transition-colors">
+                            <i class="fab fa-telegram-plane"></i>
+                            Grup Telegram
+                        </a>
+                        <a href="https://wa.me/6285759888922?text=Halo%20Pak%20Anton%2C%20saya%20ingin%20berdiskusi%20tentang%20Feeder%20Helper%20dan%20integrasi%20Neo%20Feeder%20PDDIKTI."
+                            target="_blank" rel="noopener"
+                            class="inline-flex items-center gap-2 bg-white/[0.08] text-white border border-white/25 px-[22px] py-[13px] font-semibold text-[0.9375rem] leading-none hover:bg-white/[0.16] hover:border-white/40 transition-colors">
+                            <i class="fab fa-whatsapp text-emerald-400"></i>
+                            Konsultasi WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4">
+                    <div class="bg-white/[0.06] border border-slate-400/25 p-6 space-y-3 text-sm text-slate-200">
+                        <div
+                            class="font-mono text-xs uppercase tracking-wider text-blue-300 pb-2 border-b border-slate-400/20">
+                            Pengembang &amp; Dukungan
+                        </div>
+                        <div class="text-xs text-slate-300 leading-relaxed">
+                            Dikembangkan oleh <strong>Anton Sofyan</strong> (Rector.id) — Lead Programmer SIAKAD dengan
+                            15+ tahun pengalaman sistem informasi kampus.
+                        </div>
+                        <a href="https://chat.whatsapp.com/DuX03BgCg2S3fnxwUKScsX?mode=hqrt3" target="_blank" rel="noopener"
+                            class="flex items-center gap-2.5 hover:text-white transition-colors">
+                            <i class="fab fa-whatsapp text-emerald-400 w-4"></i>
+                            <span>Grup WhatsApp Komunitas</span>
+                        </a>
+                        <a href="mailto:4ntonsofyan@gmail.com"
+                            class="flex items-center gap-2.5 hover:text-white transition-colors">
+                            <i class="fas fa-envelope text-blue-300 w-4"></i>
+                            <span>4ntonsofyan@gmail.com</span>
+                        </a>
+                        <a href="jasa-konsultan-siakad.html"
+                            class="flex items-center gap-2.5 hover:text-white transition-colors">
+                            <i class="fas fa-laptop-code text-blue-300 w-4"></i>
+                            <span>Jasa Konsultan SIAKAD</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-7 text-[0.84375rem] text-slate-500">
+        <div class="max-w-[1240px] mx-auto px-6 flex items-center justify-between gap-4 flex-wrap">
+            <div>Rector.id &copy; 2026 · Mendorong Kedaulatan Digital Pendidikan</div>
+            <div class="flex items-center gap-5 flex-wrap">
+                <a href="index.html" class="hover:text-brand transition-colors">Beranda</a>
+                <a href="feeder-helper.html" class="text-ink font-semibold">Feeder Helper</a>
+                <a href="index.html#produk" class="hover:text-brand transition-colors">Produk Lainnya</a>
+                <a href="rector-suite.html" class="hover:text-brand transition-colors">Rector Suite</a>
+                <a href="jasa-konsultan-siakad.html" class="hover:text-brand transition-colors">Jasa Konsultan SIAKAD</a>
+                <a href="https://t.me/+nOK1naYX0TE5NTFl" target="_blank" rel="noopener"
+                    class="hover:text-brand transition-colors">Grup Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('mobileMenuBtn');
+            const drawer = document.getElementById('mobileDrawer');
+            const icon = document.getElementById('mobileMenuIcon');
+            if (btn && drawer && icon) {
+                function setOpen(isOpen) {
+                    drawer.classList.toggle('hidden', !isOpen);
+                    btn.setAttribute('aria-expanded', String(isOpen));
+                    icon.className = isOpen ? 'fas fa-times text-base' : 'fas fa-bars text-base';
+                }
+
+                btn.addEventListener('click', function () {
+                    setOpen(drawer.classList.contains('hidden'));
+                });
+
+                drawer.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        setOpen(false);
+                    });
+                });
+            }
+
+            const tabs = document.querySelectorAll('.shot-tab');
+            const previewImg = document.getElementById('previewImg');
+            const previewUrlBar = document.getElementById('previewUrlBar');
+            const previewCaption = document.getElementById('previewCaption');
+            const previewRes = document.getElementById('previewRes');
+            const previewStatus = document.getElementById('previewStatus');
+
+            if (tabs.length && previewImg && previewUrlBar && previewCaption) {
+                tabs.forEach(function (tab) {
+                    tab.addEventListener('click', function () {
+                        tabs.forEach(function (t) {
+                            t.setAttribute('aria-selected', 'false');
+                            t.classList.remove('bg-white', 'border-b-2', 'border-b-brand');
+                            t.classList.add('hover:bg-white');
+                            const kicker = t.querySelector('span');
+                            if (kicker) {
+                                kicker.classList.remove('text-brand');
+                                kicker.classList.add('text-slate-500');
+                            }
+                        });
+
+                        tab.setAttribute('aria-selected', 'true');
+                        tab.classList.add('bg-white', 'border-b-2', 'border-b-brand');
+                        tab.classList.remove('hover:bg-white');
+                        const activeKicker = tab.querySelector('span');
+                        if (activeKicker) {
+                            activeKicker.classList.remove('text-slate-500');
+                            activeKicker.classList.add('text-brand');
+                        }
+
+                        previewImg.src = tab.dataset.src;
+                        previewImg.alt = tab.dataset.alt;
+                        previewUrlBar.textContent = tab.dataset.url;
+                        previewCaption.textContent = tab.dataset.caption;
+                        if (previewRes && tab.dataset.res) previewRes.textContent = tab.dataset.res;
+                        if (previewStatus && tab.dataset.status) previewStatus.textContent = tab.dataset.status;
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
