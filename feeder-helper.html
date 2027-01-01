@@ -9,7 +9,7 @@
     <meta name="description"
         content="Feeder Helper v1.4.3 gratis untuk impor Excel (.xls/.xlsx), pra-validasi lokal, hapus data granular, audit rasio dosen 1:45, dan sinkronisasi Neo Feeder PDDIKTI." />
     <meta name="keywords"
-        content="feeder helper, feeder helper pddikti, aplikasi neo feeder gratis, aplikasi import neo feeder, pengganti feeder importer, import excel neo feeder pddikti, sinkronisasi neo feeder pddikti, web service neo feeder, ws live2.php, import krs khs akm neo feeder, import mbkm kampus merdeka pddikti, hapus data massal neo feeder, hapus peserta kelas kuliah neo feeder, hapus transkrip neo feeder, audit rasio dosen mahasiswa pddikti, cek kelas tanpa dosen neo feeder, aplikasi pelaporan pddikti kemdiktisaintek, docker neo feeder helper, anton sofyan, rector.id" />
+        content="feeder helper, feeder helper pddikti, feeder importer gratis, importer neo feeder gratis, alternatif importer neo feeder berbayar, pengganti importer berbayar tahunan, aplikasi neo feeder gratis, aplikasi import neo feeder, import excel neo feeder pddikti, sinkronisasi neo feeder pddikti, web service neo feeder, ws live2.php, import krs khs akm neo feeder, import mbkm kampus merdeka pddikti, hapus data massal neo feeder, hapus peserta kelas kuliah neo feeder, hapus transkrip neo feeder, audit rasio dosen mahasiswa pddikti, cek kelas tanpa dosen neo feeder, aplikasi pelaporan pddikti kemdiktisaintek, docker neo feeder helper, anton sofyan, rector.id" />
     <link rel="canonical" href="https://rector.id/feeder-helper.html" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
@@ -334,6 +334,14 @@
             },
             {
               "@type": "Question",
+              "name": "Apakah Feeder Helper bisa menjadi alternatif gratis pengganti aplikasi importer Neo Feeder berbayar?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya. Jika kampus sebelumnya memakai aplikasi importer Neo Feeder komersial berlisensi tahunan atau berbatas masa uji coba, Feeder Helper mengakomodir seluruh kebutuhan pelaporan data wajib perguruan tinggi setiap semester melalui 22 modul import Excel, 20 modul hapus massal dengan 3 subgrid granular, 6 laporan audit termasuk rasio dosen 1:45, dan 34 kamus data referensi secara gratis—tanpa biaya lisensi tahunan maupun batasan jumlah user (operator/akun prodi), program studi, dan mahasiswa. Anggaran yang dihemat dapat dialihkan untuk pembenahan SIAKAD atau integrasi API langsung bersama Jasa Konsultan SIAKAD Rector.id."
+              }
+            },
+            {
+              "@type": "Question",
               "name": "Bagaimana jika kampus sudah memiliki SIAKAD dan ingin integrasi otomatis tanpa upload Excel manual?",
               "acceptedAnswer": {
                 "@type": "Answer",
@@ -443,11 +451,12 @@
 
                     <p class="text-[1.0625rem] text-inkSecondary leading-[1.7] max-w-[600px] mb-7">
                         <strong>Feeder Helper</strong> adalah aplikasi web lokal gratis (dikembangkan oleh
-                        <strong>Anton Sofyan — Rector.id</strong>) untuk membantu operator perguruan tinggi mengimpor
-                        data Excel (<code>.xls</code>/<code>.xlsx</code>), melakukan pra-validasi ke referensi
-                        <strong>Neo Feeder</strong> secara lokal di PostgreSQL 18, menghapus data secara granular, serta
-                        mengaudit rasio dosen dan pelaporan semester langsung melalui endpoint
-                        <code>ws/live2.php</code>.
+                        <strong>Anton Sofyan — Rector.id</strong>) untuk mengakomodir <strong>seluruh kebutuhan
+                        pelaporan data wajib perguruan tinggi setiap semester</strong> sesuai format standar
+                        <strong>Neo Feeder PDDIKTI</strong> melalui <code>ws/live2.php</code>—mulai dari impor Excel
+                        (<code>.xls</code>/<code>.xlsx</code>), pra-validasi lokal di PostgreSQL 18, hapus data
+                        granular, hingga audit rasio dosen. <strong>Tanpa batasan jumlah user (operator/akun prodi),
+                        program studi, maupun mahasiswa.</strong>
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3">
@@ -594,6 +603,11 @@
                             <td class="py-4 px-6 font-bold text-ink">Privasi Kredensial &amp; Data</td>
                             <td class="py-4 px-6">Aplikasi SaaS pihak ketiga mengharuskan akun PDDIKTI dikirim ke server eksternal.</td>
                             <td class="py-4 px-6 text-ink"><strong>Lokal-First Docker:</strong> berjalan di PC/jaringan kampus sendiri dan terhubung langsung ke <code>ws/live2.php</code>.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-bold text-ink">Biaya Lisensi Tahunan</td>
+                            <td class="py-4 px-6">Alat importer komersial umumnya memakai trial terbatas atau lisensi berulang jutaan rupiah per semester/tahun.</td>
+                            <td class="py-4 px-6 text-ink"><strong>Rp 0 Selamanya:</strong> seluruh 22 modul import, 20 modul hapus, dan 6 laporan audit bebas biaya lisensi, <strong>tanpa batasan jumlah user, program studi, maupun mahasiswa</strong>. <a href="importer-neo-feeder-gratis.html" class="text-brand font-semibold hover:underline">Bandingkan gratis vs berbayar &rarr;</a></td>
                         </tr>
                     </tbody>
                 </table>
@@ -820,8 +834,10 @@
                     Cakupan Modul Import, Hapus Data, Audit &amp; Referensi
                 </h2>
                 <p class="mt-3.5 text-[1.03125rem] text-inkSecondary leading-[1.68]">
-                    Berikut daftar modul yang tersedia langsung di dalam kode sumber Feeder Helper v1.4.3 untuk memenuhi
-                    kebutuhan pelaporan semester perguruan tinggi ke PDDIKTI.
+                    Daftar modul lengkap di dalam kode sumber Feeder Helper v1.4.3 yang dirancang untuk
+                    <strong>mengakomodir seluruh kebutuhan pelaporan data wajib perguruan tinggi setiap semester</strong>
+                    sesuai format standar Neo Feeder PDDIKTI—<strong>tanpa batasan jumlah user (operator/akun prodi),
+                    program studi, maupun mahasiswa</strong>.
                 </p>
             </div>
 
@@ -940,6 +956,21 @@
                         <code>GetJenisAktivitasMahasiswa</code>, <code>GetKategoriKegiatan</code>, dan referensi SDM/dosen lainnya.
                     </p>
                 </div>
+            </div>
+
+            <!-- Subtle Bridge to SIAKAD Integration Consulting -->
+            <div class="mt-8 bg-[#fafbfd] border border-slate-200 border-l-[3px] border-l-brand p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div>
+                    <div class="font-mono text-xs font-bold uppercase tracking-wider text-brand mb-1">Langkah Berikutnya Setelah Pelaporan Stabil</div>
+                    <h3 class="text-base sm:text-lg font-bold text-ink">Sudah Lelah Ekspor–Impor 22 File Excel Setiap Semester?</h3>
+                    <p class="text-sm text-inkSecondary mt-1 max-w-2xl">
+                        Feeder Helper gratis dipakai selamanya untuk mempercepat validasi dan sinkronisasi Excel. Namun jika kampus ingin <strong>database SIAKAD terhubung otomatis ke Neo Feeder</strong>, butuh pembersihan data historis, atau implementasi Kurikulum OBE, Anda dapat berkonsultasi langsung dengan pembuat Feeder Helper.
+                    </p>
+                </div>
+                <a href="jasa-konsultan-siakad.html"
+                    class="shrink-0 inline-flex items-center gap-2 bg-white text-ink border border-slate-300 px-5 py-3 text-sm font-semibold hover:border-ink hover:bg-slate-100 transition-colors">
+                    Pelajari Integrasi SIAKAD &rarr;
+                </a>
             </div>
         </div>
     </section>
@@ -1245,6 +1276,25 @@
                 <details class="group p-6">
                     <summary
                         class="flex items-center justify-between gap-4 font-bold text-ink text-[0.96875rem] cursor-pointer list-none">
+                        <span>Apakah Feeder Helper bisa menjadi alternatif gratis pengganti aplikasi importer Neo Feeder berbayar?</span>
+                        <i
+                            class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </summary>
+                    <p class="text-[0.90625rem] text-inkSecondary leading-[1.68] mt-3 pr-6">
+                        <strong>Ya.</strong> Jika kampus selama ini memakai aplikasi importer Neo Feeder komersial
+                        berlisensi tahunan atau berbatas masa uji coba, Feeder Helper mengakomodir <strong>seluruh
+                        kebutuhan pelaporan data wajib perguruan tinggi setiap semester</strong> melalui 22 modul import
+                        Excel, 20 modul hapus massal + 3 subgrid granular, 6 laporan audit rasio dosen
+                        <code>1:45</code>, dan 34 kamus data referensi secara gratis—<strong>tanpa biaya lisensi tahunan
+                        maupun batasan jumlah user (operator/akun prodi), program studi, dan mahasiswa</strong>. Lihat
+                        ringkasannya di halaman
+                        <a href="importer-neo-feeder-gratis.html" class="text-brand font-semibold hover:underline">Perbandingan Importer Gratis vs Berbayar</a>.
+                    </p>
+                </details>
+
+                <details class="group p-6">
+                    <summary
+                        class="flex items-center justify-between gap-4 font-bold text-ink text-[0.96875rem] cursor-pointer list-none">
                         <span>Bagaimana jika kampus ingin integrasi otomatis dari SIAKAD ke Neo Feeder atau butuh pendampingan?</span>
                         <i
                             class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200 faq-chevron shrink-0"></i>
@@ -1338,6 +1388,7 @@
             <div class="flex items-center gap-5 flex-wrap">
                 <a href="index.html" class="hover:text-brand transition-colors">Beranda</a>
                 <a href="feeder-helper.html" class="text-ink font-semibold">Feeder Helper</a>
+                <a href="importer-neo-feeder-gratis.html" class="hover:text-brand transition-colors">Importer Gratis vs Berbayar</a>
                 <a href="index.html#produk" class="hover:text-brand transition-colors">Produk Lainnya</a>
                 <a href="rector-suite.html" class="hover:text-brand transition-colors">Rector Suite</a>
                 <a href="jasa-konsultan-siakad.html" class="hover:text-brand transition-colors">Jasa Konsultan SIAKAD</a>

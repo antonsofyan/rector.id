@@ -6,6 +6,7 @@
 
 - [Beranda Rector.id](https://rector.id/): Gambaran ekosistem produk gratis, Rector Suite, prinsip kemandirian digital kampus, lisensi, dan layanan pendampingan.
 - [Feeder Helper v1.4.3](https://rector.id/feeder-helper.html): Halaman khusus aplikasi bantu impor massal Excel (`.xls`/`.xlsx`), pra-validasi lokal PostgreSQL 18 JSONB, hapus data granular, audit rasio dosen, dan sinkronisasi API Neo Feeder PDDIKTI (`ws/live2.php`).
+- [Importer Neo Feeder Gratis vs Berbayar](https://rector.id/importer-neo-feeder-gratis.html): Perbandingan objektif antara aplikasi importer Neo Feeder komersial berbasis langganan tahunan dengan Feeder Helper gratis (Rp 0 selamanya, tanpa masa uji coba, 22 modul import, 20+3 hapus granular, dan 6 laporan audit kepatuhan).
 - [Jasa Konsultan SIAKAD](https://rector.id/jasa-konsultan-siakad.html): Layanan pembuatan & kustomisasi SIAKAD, implementasi sistem kurikulum OBE (CPL–CPMK & IKU 7), migrasi data, optimasi PostgreSQL saat KRS, integrasi Neo Feeder PDDIKTI, dan part-time remote support.
 - [Rector Suite](https://suite.rector.id/): Platform ERP & SIAKAD perguruan tinggi terpadu (16 portal, 34 dokumen PDF otomatis, War KRS anti-bentrok, Kurikulum OBE IKU 7, SPMI/SPME BAN-PT/LAM, LPPM-BKD, dan 21 ekspor Excel siap Feeder Helper; status: segera hadir).
 
@@ -13,6 +14,7 @@
 
 - **Nama & Versi**: Feeder Helper `v1.4.3` (diperbarui `29 November 2026`).
 - **Harga & Lisensi**: Gratis (`Rp 0`), didistribusikan di bawah **Rector Software License** (bebas digunakan, dimodifikasi, dan didistribusikan secara gratis untuk operasional internal perguruan tinggi; dilarang menjual atau mengomersialkan aplikasinya; diperbolehkan memungut biaya jasa instalasi, setup, pelatihan, dan dukungan teknis).
+- **Cakupan & Kuota**: Mengakomodir **seluruh kebutuhan pelaporan data wajib perguruan tinggi setiap semester** sesuai format standar Neo Feeder PDDIKTI, **tanpa batasan jumlah user (operator/akun prodi), program studi, maupun mahasiswa**.
 - **Kegunaan Utama**:
   1. **22 Modul Import & Sinkronisasi Excel (`.xls`/`.xlsx`, maks. 5 MB)**: Lengkap dengan 22 template Google Sheets (Mahasiswa, Riwayat Pendidikan, Nilai Transfer, Prestasi, Lulus/DO, Kurikulum, MK, MK Kurikulum, Substansi, RPS, Kelas Perkuliahan, Dosen Pengajar, KRS, Nilai/KHS, AKM, Periode, Skala Nilai, hingga Aktivitas & Konversi Kampus Merdeka/MBKM).
   2. **Pra-Validasi Lokal & Smart Upsert**: Memvalidasi referensi Neo Feeder sebelum kirim, menormalisasi multi-format tanggal serta tanda petik awal pada NIK/NISN/NIM/wilayah, menyimpan staging di PostgreSQL 18 (`JSONB`) per 500 baris, dan menentukan Insert vs Update otomatis.
@@ -21,6 +23,12 @@
   5. **Inspeksi Live & Referensi**: Data Dosen (8 subgrid detail), Penugasan Dosen, Data Mahasiswa (4 subgrid detail), dan **34 kamus data referensi** resmi Neo Feeder.
 - **Arsitektur & Keamanan**: Docker (`php:8.5-apache`, CodeIgniter 4.7.6, PhpSpreadsheet 5.12, PostgreSQL 18, CoreUI v5.9.0, Vanilla JS). Dirancang berjalan lokal (`localhost`) atau jaringan internal kampus dan terhubung langsung ke endpoint `ws/live2.php` (port `8100` atau `3003`, atau host `app-pddikti` dalam satu network Docker) tanpa menyimpan kredensial di server pihak ketiga.
 - **Tautan Unduhan Resmi**: https://drive.google.com/drive/folders/1BmMdJvDh20vUlaDxOxJaROsmKXbSXvq4?usp=sharing
+
+## Mengapa Feeder Helper sebagai Alternatif Gratis Aplikasi Importer Neo Feeder Berbayar
+
+- Aplikasi importer Neo Feeder komersial umumnya mengenakan biaya langganan berulang per semester atau tahun serta pembatasan masa uji coba / fitur pada versi gratis.
+- **Feeder Helper** mengakomodir seluruh kebutuhan pelaporan data wajib semester PDDIKTI melalui 22 modul import XLSX, 20 modul hapus massal + 3 subgrid granular, 6 laporan audit kepatuhan (termasuk rasio dosen `1:45` dan kelas kosong dosen), serta 34 data referensi secara **gratis tanpa biaya tahunan, tanpa masa uji coba, serta tanpa batasan jumlah user, program studi, maupun mahasiswa** di bawah **Rector Software License**.
+- **Layanan Lanjutan ([Jasa Konsultan SIAKAD](https://rector.id/jasa-konsultan-siakad.html))**: Bagi kampus yang ingin melangkah lebih jauh—menghubungkan database SIAKAD langsung ke API Neo Feeder secara otomatis tanpa upload Excel manual, melakukan migrasi & pembersihan data historis, implementasi sistem kurikulum OBE (CPL–CPMK), optimasi PostgreSQL saat KRS, atau membutuhkan *part-time remote support*—tersedia pendampingan langsung oleh Anton Sofyan (Rector.id).
 
 ## Kontak & Komunitas Resmi
 
